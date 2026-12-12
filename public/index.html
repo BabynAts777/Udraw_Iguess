@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdf">
+  <title>你画我猜</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section id="lobby">
+    <div class="card">
+      <div class="mark" aria-hidden="true">画</div>
+      <h1>你画我猜</h1>
+      <p class="lead">每部手机打开同一个网址，<br>再用房间码进入同一局。</p>
+      <label for="nick">昵称</label>
+      <input id="nick" maxlength="8" placeholder="例如：小明" autocomplete="nickname">
+      <button id="createBtn" class="primary" type="button">创建房间</button>
+      <p class="or">已经有房间码？</p>
+      <label for="codeInput">房间码</label>
+      <input id="codeInput" maxlength="4" placeholder="4 位字母或数字" autocapitalize="characters" autocomplete="off">
+      <button id="joinBtn" class="ghost" type="button">加入房间</button>
+    </div>
+  </section>
+
+  <section id="room" hidden>
+    <header class="top">
+      <div class="brand">你画我猜</div>
+      <span id="modeBadge" class="badge">经典</span>
+      <button id="roomCode" class="room-code" type="button">----</button>
+      <div id="timer" class="timer">—</div>
+      <button id="leaveBtn" class="text-btn" type="button">离开</button>
+    </header>
+
+    <div id="wait">
+      <p class="hint">房间码（点一下复制）</p>
+      <button id="waitCode" class="big-code" type="button">----</button>
+      <button id="waitUrl" class="url-btn" type="button"></button>
+      <div id="waitPlayers" class="wait-players"></div>
+      <p class="hint">开局前选一种玩法，由房主来点</p>
+      <button type="button" class="mode-card on" id="modeClassic">
+        <b>经典你画我猜</b>
+        <span>一个人画，其他人猜。猜对只显示星号，不公开答案。</span>
+      </button>
+      <button type="button" class="mode-card" id="modeChain">
+        <b>揭露模式</b>
+        <span>像传话。只看上一张图，猜完再画。<br>最后揭晓，一起投票。</span>
+      </button>
+      <button id="startBtn" class="primary" type="button">开始游戏</button>
+      <p id="waitHint" class="hint"></p>
+    </div>
+
+    <div id="play" hidden>
+      <div id="players" class="players"></div>
+      <div id="status" class="status"></div>
+      <div id="story" hidden></div>
+      <div class="stage" id="stage">
+        <canvas id="board" aria-label="画布"></canvas>
+        <div id="overlay" class="overlay" hidden></div>
+      </div>
+      <div id="tools" class="tools" hidden>
+        <div id="colors" class="colors"></div>
+        <button type="button" class="tool-btn" data-size="0.012">细</button>
+        <button type="button" class="tool-btn" data-size="0.03">粗</button>
+        <button type="button" id="eraserBtn" class="tool-btn">橡皮</button>
+        <button type="button" id="clearBtn" class="tool-btn">清空</button>
+        <button type="button" id="doneBtn" class="tool-btn done" hidden>画好了</button>
+      </div>
+      <section class="chat">
+        <ul id="messages" aria-live="polite"></ul>
+        <form id="composer">
+          <input id="chatInput" maxlength="40" placeholder="说点什么" autocomplete="off">
+          <button id="sendBtn" type="submit">发送</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <div id="toast" hidden></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
